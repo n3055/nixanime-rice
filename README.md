@@ -64,6 +64,7 @@ An anime-inspired **midnight blue & crimson-accented frosted glass** desktop set
 ```text
 nixanime-rice/
 ├── README.md
+├── AGENTS.md                  # Autonomous setup & adaptation playbook for AI agents
 ├── LICENSE
 ├── docs/
 │   ├── CUSTOMIZATION.md       # Detailed guide to tweaking every component
@@ -93,6 +94,16 @@ nixanime-rice/
 ---
 
 ## Installation
+
+### Quickest Way: Let an AI Agent Rice Your System
+
+This repo includes [`AGENTS.md`](AGENTS.md) with a complete preflight, per-distro dependency playbook, safety checks, and verification steps. Spin up your terminal AI agent (Antigravity, Claude Code, Codex, OpenCode, etc.) and give it:
+
+```text
+Clone https://github.com/n3055/nixanime-rice, read AGENTS.md, inspect my Linux distro and desktop environment, and apply and adapt this rice for my system.
+```
+
+---
 
 ### 1. Install Dependencies
 
