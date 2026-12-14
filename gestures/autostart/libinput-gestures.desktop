@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Libinput Gestures
+Comment=Multi-finger touchpad gestures
+Exec=libinput-gestures
+Icon=input-touchpad
+Terminal=false
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

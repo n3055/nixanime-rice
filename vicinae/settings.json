@@ -1,0 +1,53 @@
+{
+  "$schema": "https://vicinae.com/schemas/config.json",
+  "telemetry": {
+    "system_info": false
+  },
+  "search_files_in_root": true,
+  "activate_on_single_click": true,
+  "escape_key_behavior": "close_window",
+  "close_on_focus_loss": true,
+  "font": {
+    "rendering": "qt",
+    "normal": {
+      "family": "auto",
+      "size": 11.5
+    }
+  },
+  "theme": {
+    "dark": {
+      "name": "nix-anime-blue",
+      "icon_theme": "Tela-blue-dark"
+    }
+  },
+  "launcher_window": {
+    "opacity": 0.86,
+    "blur": {
+      "enabled": true
+    },
+    "client_side_decorations": {
+      "enabled": true,
+      "rounding": 14,
+      "border_width": 1,
+      "shadow_size": 18
+    },
+    "compact_mode": {
+      "enabled": false
+    },
+    "size": {
+      "width": 820,
+      "height": 520
+    },
+    "layer_shell": {
+      "enabled": true,
+      "keyboard_interactivity": "on_demand",
+      "layer": "top"
+    }
+  },
+  "favorites": [
+    "clipboard:history"
+  ],
+  "fallbacks": [
+    "files:search"
+  ]
+}

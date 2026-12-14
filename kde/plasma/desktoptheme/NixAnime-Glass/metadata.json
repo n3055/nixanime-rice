@@ -1,0 +1,17 @@
+{
+    "KPackageStructure": "Plasma/Theme",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "NixAnime"
+            }
+        ],
+        "Category": "Plasma Theme",
+        "Description": "Translucent frosted anime-blue glass theme for NixOS",
+        "EnabledByDefault": true,
+        "Id": "NixAnime-Glass",
+        "License": "GPLv3",
+        "Name": "NixAnime-Glass",
+        "Version": "1.0"
+    }
+}

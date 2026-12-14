@@ -1,0 +1,9 @@
+# Compiled binaries & build artifacts
+vicinae/hotkey/vicinae-hotkey
+*.o
+
+# OS & editor junk
+.DS_Store
+*.bak
+*.swp
+*~

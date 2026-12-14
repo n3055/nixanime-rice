@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+PROFILE=$(asusctl profile next | grep -i "Active profile:" | awk '{print $NF}')
+if command -v notify-send >/dev/null 2>&1; then
+    notify-send -a "ASUS ROG" -u low -i preferences-system-power-management "Fan & Power Profile" "Active Mode: $PROFILE"
+fi
+echo "Switched to: $PROFILE"

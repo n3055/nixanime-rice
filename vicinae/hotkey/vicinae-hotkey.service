@@ -1,0 +1,13 @@
+[Unit]
+Description=Vicinae Spotlight Hotkey Listener (Meta+Space)
+After=graphical-session.target plasma-kwin_wayland.service
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=__HOME__/.local/bin/vicinae-hotkey
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target

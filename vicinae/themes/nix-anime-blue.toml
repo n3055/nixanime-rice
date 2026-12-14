@@ -1,0 +1,26 @@
+[meta]
+version = 1
+name = "Nix Anime Blue"
+description = "Midnight anime-blue translucent theme matching NixAnime-Blue & NixAnime-Glass"
+variant = "dark"
+
+[colors.core]
+background = "#0C162B"
+foreground = "#E2EEFF"
+secondary_background = "#091122"
+border = "#38BDF8"
+accent = "#38BDF8"
+
+[colors.accents]
+blue = "#38BDF8"
+green = "#34D399"
+magenta = "#A78BFA"
+orange = "#FB923C"
+purple = "#818CF8"
+red = "#F87171"
+yellow = "#FBBF24"
+cyan = "#7DD3FC"
+
+[colors.list.item.selection]
+background = "#16294D"
+secondary_background = "#1E3A6E"
