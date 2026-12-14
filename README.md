@@ -105,18 +105,88 @@ sudo nixos-rebuild switch
 
 See [`nixos/configuration.nix`](nixos/configuration.nix) for the full Plasma 6 + SDDM + PipeWire + NVIDIA Optimus PRIME reference config.
 
-#### Option B: Other Linux Distributions (Arch / Fedora / Ubuntu / KDE Plasma 6)
-Install these packages from your distro repositories or AUR:
-- **Core desktop:** KDE Plasma 6 (`plasma-desktop`, `kwin`, `konsole`, `dolphin`, `spectacle`)
-- **Themes & Icons:** `tela-icon-theme` (`Tela-blue-dark`), `WhiteSur-cursors`, `WhiteSur-gtk-theme` (`WhiteSur-Dark`)
-- **Fonts:** `Hack` (or Nerd Font Hack) and `Noto Sans`
-- **Launcher & Gestures:** `vicinae`, `libinput-gestures`, `qdbus` (`qt6-tools` / `qdbus6`)
-- **Build deps for `Meta+Space` hotkey daemon (optional):** `gcc`, `pkg-config`, `systemd` dev headers (`systemd-devel` / `libsystemd-dev`)
+#### Option B: Other Linux Distributions (KDE Plasma 6)
 
-For `libinput-gestures`, add your user to the `input` group:
+> **Compatibility:** Any distro running **KDE Plasma 6 (Wayland)** can apply the full rice. Users on non-KDE environments (GNOME, Hyprland, Sway, XFCE) can still reuse [`konsole/`](konsole/), [`shell/`](shell/), [`gtk/`](gtk/), and [`wallpapers/`](wallpapers/) individually.
+
+| Distro | Support Level | Notes |
+|---|---|---|
+| **NixOS (25.11 / 26.05)** | Full declarative | Use [`nixos/modules/rice-packages.nix`](nixos/modules/rice-packages.nix) + `install.sh` |
+| **Arch / EndeavourOS / CachyOS** | Full | Base tools via `pacman`; `vicinae`, themes & gestures via AUR |
+| **Fedora KDE Spin (40+)** | Full | Base tools via `dnf`; install themes, `libinput-gestures` & `vicinae` from upstream |
+| **Kubuntu (24.10+) / Neon / Debian Sid** | Full | Base tools via `apt`; install themes, `libinput-gestures` & `vicinae` from upstream |
+| **openSUSE Tumbleweed** | Full | Base tools via `zypper`; install `vicinae` & themes from OBS/upstream |
+| **Non-systemd (Void, Alpine, OpenRC)** | Partial | Run `install.sh --no-hotkey-build` and bind `vicinae toggle` in KDE Shortcuts |
+
+<details>
+<summary><strong>Arch Linux / EndeavourOS / CachyOS</strong></summary>
+
+```bash
+# Official repositories
+sudo pacman -S --needed plasma-desktop kwin konsole dolphin spectacle \
+  qt6-tools ttf-hack noto-fonts noto-fonts-emoji gcc pkgconf
+
+# AUR (using yay or paru)
+yay -S --needed vicinae-bin tela-icon-theme whitesur-gtk-theme \
+  whitesur-cursor-theme-git libinput-gestures
+```
+
+</details>
+
+<details>
+<summary><strong>Fedora KDE Spin</strong></summary>
+
+```bash
+# Official repositories (KDE Plasma 6, fonts, qdbus, build tools for vicinae-hotkey)
+sudo dnf install konsole dolphin spectacle qt6-qttools \
+  google-noto-sans-fonts google-noto-emoji-fonts gcc pkgconf-pkg-config systemd-devel
+
+# Hack font + upstream themes/tools (check latest releases if not using a COPR)
+# - Hack font: https://github.com/source-foundry/Hack/releases
+# - Tela icon theme (Tela-blue-dark): https://github.com/vinceliuice/Tela-icon-theme
+# - WhiteSur GTK & cursors: https://github.com/vinceliuice/WhiteSur-gtk-theme & WhiteSur-cursors
+# - libinput-gestures: https://github.com/bulletmark/libinput-gestures
+# - Vicinae launcher: https://vicinae.com
+```
+
+</details>
+
+<details>
+<summary><strong>Kubuntu (24.10+) / KDE Neon / Debian (Plasma 6)</strong></summary>
+
+```bash
+# Official repositories
+sudo apt update && sudo apt install -y konsole dolphin kde-spectacle \
+  qt6-tools-dev-tools fonts-hack fonts-noto-core fonts-noto-color-emoji \
+  gcc pkg-config libsystemd-dev libinput-tools
+
+# Install upstream themes & tools into ~/.local/share or /usr/local:
+# - Tela icon theme (Tela-blue-dark): https://github.com/vinceliuice/Tela-icon-theme
+# - WhiteSur GTK & cursors: https://github.com/vinceliuice/WhiteSur-gtk-theme & WhiteSur-cursors
+# - libinput-gestures: https://github.com/bulletmark/libinput-gestures
+# - Vicinae launcher: https://vicinae.com
+```
+
+</details>
+
+<details>
+<summary><strong>openSUSE Tumbleweed</strong></summary>
+
+```bash
+sudo zypper install konsole dolphin spectacle qt6-tools-qdbus \
+  hack-fonts noto-sans-fonts noto-coloremoji-fonts gcc pkg-config systemd-devel
+
+# Install Tela-blue-dark, WhiteSur-Dark/cursors, libinput-gestures & Vicinae from OBS or upstream
+```
+
+</details>
+
+For `libinput-gestures` on **any** distro, add your user to the `input` group and re-login:
 ```bash
 sudo usermod -aG input "$USER"
 ```
+
+> **Non-NixOS tip:** After running `install.sh`, open **System Settings → Application Launcher** (right-click the top-left menu) if you want to replace the default `NixOS` icon/label with your distro's logo.
 
 ---
 
